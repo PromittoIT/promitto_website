@@ -59,6 +59,27 @@ const pill = (on: boolean) =>
 const roundBtn =
   'flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-primary sm:h-11 sm:w-11';
 
+const isExternalHref = (href: string) => /^https?:\/\//.test(href);
+
+const BannerActionLink = ({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className: string;
+  children: React.ReactNode;
+}) =>
+  isExternalHref(href) ? (
+    <a href={href} className={className}>
+      {children}
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+
 const VideoBanner = ({
   videoSrc,
   poster,
@@ -206,10 +227,10 @@ const VideoBanner = ({
 
               {/* Hero: buttons and search are centered across the banner */}
               {actions.length > 0 && (
-                <div className={`flex flex-col gap-4 sm:flex-row ${isHero ? 'mt-7 sm:justify-center' : 'mt-8'}`}>
+                <div className={`flex flex-col gap-4 sm:flex-row sm:flex-wrap ${isHero ? 'mt-7 sm:justify-center' : 'mt-8'}`}>
                   {actions.map((a) =>
                     a.primary ? (
-                      <Link
+                      <BannerActionLink
                         key={a.href}
                         href={a.href}
                         className={`group inline-flex items-center justify-center gap-2 rounded-full bg-secondary font-bold text-primary shadow-lg transition-all duration-300 hover:bg-white hover:shadow-xl ${
@@ -218,9 +239,9 @@ const VideoBanner = ({
                       >
                         {a.label}
                         <ArrowRightIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-                      </Link>
+                      </BannerActionLink>
                     ) : (
-                      <Link
+                      <BannerActionLink
                         key={a.href}
                         href={a.href}
                         className={`inline-flex items-center justify-center rounded-full border-2 border-white/40 font-bold text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white hover:text-primary ${
@@ -228,7 +249,7 @@ const VideoBanner = ({
                         }`}
                       >
                         {a.label}
-                      </Link>
+                      </BannerActionLink>
                     )
                   )}
                 </div>
@@ -243,13 +264,13 @@ const VideoBanner = ({
 
         {cta && (
           <div className="absolute left-0 top-0 px-10 pt-5 sm:pt-8 lg:px-14">
-            <Link
+            <BannerActionLink
               href={cta.href}
               className="group inline-flex items-center gap-2 rounded-full bg-secondary px-5 py-2.5 text-sm font-bold text-primary shadow-lg transition-all duration-300 hover:bg-white hover:shadow-xl sm:px-7 sm:py-3 sm:text-base"
             >
               {cta.label}
               <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1 sm:h-5 sm:w-5" />
-            </Link>
+            </BannerActionLink>
           </div>
         )}
 

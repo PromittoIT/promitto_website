@@ -66,6 +66,7 @@ const NewHero = () => {
         { href: '/how-to-own', label: 'How to Own' },
         // Del City designs page
         { href: '/property-designs/del-city/', label: 'Del City' },
+        { href: 'https://royalheightssukari.promittoltd.com/', label: 'Sukari Heights' },
       ]}
     >
       <form onSubmit={handleSearch} className="mt-7">
